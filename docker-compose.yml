@@ -1,0 +1,27 @@
+services:
+  back-end-server:
+    build: ./back-end-server
+    container_name: back-end-server
+    command: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+    volumes:
+      - ./back-end-server:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./back-end-server/.env
+    networks:
+      - test-gis-network
+
+  front-end-server:
+    build: ./front-end-server
+    container_name: front-end-server
+    ports:
+      - "5173:5173"
+    networks:
+      - test-gis-network
+    depends_on:
+      - back-end-server
+
+networks:
+  test-gis-network:
+    driver: bridge
