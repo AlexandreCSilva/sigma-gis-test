@@ -6,14 +6,15 @@ Sistema simples para upload, visualização e análise de arquivos GeoJSON com m
 
 - [Docker](https://www.docker.com/)
 - [Docker Compose](https://docs.docker.com/compose/)
+- [Python 3](https://www.python.org/downloads/)
 
 ## Instalação e Execução
 
 1. **Clone o repositório:**
 
    ```bash
-   git clone https://github.com/seu-usuario/sigma-gis.git
-   cd sigma-gis
+   git clone git@github.com:AlexandreCSilva/sigma-gis-test.git
+   cd sigma-gis-test
    ```
 
 2. **Configure as variáveis de ambiente do backend:**
@@ -48,7 +49,7 @@ cd back-end-server
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-export UPLOAD_DIRECTORY=$(pwd)/uploads
+export UPLOAD_DIRECTORY=uploads
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
